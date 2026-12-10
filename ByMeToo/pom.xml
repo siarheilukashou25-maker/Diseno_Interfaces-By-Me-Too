@@ -8,34 +8,37 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>27</maven.compiler.release>
+        <maven.compiler.release>21</maven.compiler.release>
         <exec.mainClass>com.mycompany.bymetoo.ByMeToo</exec.mainClass>
         <jasperreports.version>6.21.3</jasperreports.version>
     </properties>
 
+    <repositories>
+        <repository>
+            <id>repositorio-local-proyecto</id>
+            <url>file://${project.basedir}/lib</url>
+        </repository>
+    </repositories>
+
     <dependencies>
-        <!-- Tu librería de componentes ya instalada en Maven local (.m2) -->
         <dependency>
             <groupId>com.bymetoo</groupId>
-            <artifactId>bymetoo-componentes</artifactId>
+            <artifactId>componentes</artifactId>
             <version>1.0</version>
         </dependency>
 
-        <!-- Motor principal de JasperReports -->
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
             <version>${jasperreports.version}</version>
         </dependency>
 
-        <!-- Extensión de fuentes (evita descuadres en Windows/Linux/macOS) -->
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports-fonts</artifactId>
             <version>${jasperreports.version}</version>
         </dependency>
 
-        <!-- Gráficos incrustados en el informe -->
         <dependency>
             <groupId>org.jfree</groupId>
             <artifactId>jfreechart</artifactId>

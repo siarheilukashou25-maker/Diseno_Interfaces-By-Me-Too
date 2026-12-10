@@ -20,5 +20,5 @@ dist/
 
 # Excepciones: librerías necesarias para compilar
 !componentes/lib/*.jar
-!ByMeToo/lib/*.jar
+!ByMeToo/lib/**/*.jar
 !lib/*.jar
