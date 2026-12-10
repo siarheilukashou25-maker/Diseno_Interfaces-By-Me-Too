@@ -1,17 +1,24 @@
-/componentes/nbproject/private/
-/componentes/build/
-/componentes/dist/
-/ByMeToo/dist/
-# Sistema operativo
+# Archivos de sistema operativo
 .DS_Store
 Thumbs.db
 
-# Compilación y build
+# Archivos temporales y privados de NetBeans (Ant y Maven)
+/componentes/nbproject/private/
+/ByMeToo/nbproject/
+.netbeans/
+
+# Carpetas de compilación y salidas
 target/
 build/
+dist/
+/componentes/build/
+/componentes/dist/
+/ByMeToo/build/
+/ByMeToo/dist/
 *.class
 *.jar
 
-# Excepciones: librerías de test y JAR del componente que usa la app
+# Excepciones: librerías necesarias para compilar
 !componentes/lib/*.jar
-!ByMeToo/Jar/*.jar
+!ByMeToo/lib/*.jar
+!lib/*.jar
