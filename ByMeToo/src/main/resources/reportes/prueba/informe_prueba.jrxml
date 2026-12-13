@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Informe de prueba (tarea 2.2): sirve para comprobar GestorInformes. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="informe_prueba" pageWidth="595" pageHeight="842" columnWidth="515"
+              leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40"
+              whenNoDataType="AllSectionsNoDetail">
+
+    <style name="Base" isDefault="true" fontName="DejaVu Sans" fontSize="10"/>
+
+    <!-- Parámetros: valores únicos que llegan desde Java ($P{...}) -->
+    <parameter name="TITULO" class="java.lang.String"/>
+    <parameter name="USUARIO" class="java.lang.String"/>
+
+    <!-- Campos: una columna por getter del DTO ($F{...}) -->
+    <field name="nombreGrupo" class="java.lang.String"/>
+    <field name="gastoPersonal" class="java.math.BigDecimal"/>
+    <field name="gastoTotal" class="java.math.BigDecimal"/>
+
+    <!-- Variables: cálculos que hace JasperReports ($V{...}) -->
+    <variable name="sumaPersonal" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{gastoPersonal}]]></variableExpression>
+    </variable>
+    <variable name="sumaTotal" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{gastoTotal}]]></variableExpression>
+    </variable>
+
+    <title>
+        <band height="60">
+            <textField>
+                <reportElement x="0" y="0" width="515" height="30"/>
+                <textElement textAlignment="Center"><font size="18" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{TITULO}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="34" width="515" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA["Usuario: " + $P{USUARIO}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="22">
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="0" width="255" height="20" backcolor="#DDE7F0"/>
+                <textElement verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Grupo]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="255" y="0" width="130" height="20" backcolor="#DDE7F0"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Mi gasto]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="385" y="0" width="130" height="20" backcolor="#DDE7F0"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Gasto del grupo]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="18">
+            <textField>
+                <reportElement x="0" y="0" width="255" height="18"/>
+                <textFieldExpression><![CDATA[$F{nombreGrupo}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00 €">
+                <reportElement x="255" y="0" width="130" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{gastoPersonal}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00 €">
+                <reportElement x="385" y="0" width="130" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{gastoTotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="24">
+            <staticText>
+                <reportElement x="0" y="4" width="255" height="18"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+            <textField pattern="#,##0.00 €">
+                <reportElement x="255" y="4" width="130" height="18"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$V{sumaPersonal}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00 €">
+                <reportElement x="385" y="4" width="130" height="18"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$V{sumaTotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>
