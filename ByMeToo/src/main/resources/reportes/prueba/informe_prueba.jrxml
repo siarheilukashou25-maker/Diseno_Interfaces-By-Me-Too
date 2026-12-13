@@ -11,7 +11,10 @@
 
     <!-- Parámetros: valores únicos que llegan desde Java ($P{...}) -->
     <parameter name="TITULO" class="java.lang.String"/>
-    <parameter name="USUARIO" class="java.lang.String"/>
+    <!-- Mismos nombres que usa ServicioInformes (tarea 3.2.4) -->
+    <parameter name="NOMBRE_USUARIO" class="java.lang.String"/>
+    <parameter name="FECHA_DESDE" class="java.time.LocalDate"/>
+    <parameter name="FECHA_HASTA" class="java.time.LocalDate"/>
 
     <!-- Campos: una columna por getter del DTO ($F{...}) -->
     <field name="nombreGrupo" class="java.lang.String"/>
@@ -31,12 +34,14 @@
             <textField>
                 <reportElement x="0" y="0" width="515" height="30"/>
                 <textElement textAlignment="Center"><font size="18" isBold="true"/></textElement>
-                <textFieldExpression><![CDATA[$P{TITULO}]]></textFieldExpression>
+                <textFieldExpression><![CDATA[$P{TITULO} == null ? "Informe de grupos y gastos" : $P{TITULO}]]></textFieldExpression>
             </textField>
             <textField>
                 <reportElement x="0" y="34" width="515" height="18"/>
                 <textElement textAlignment="Center"/>
-                <textFieldExpression><![CDATA["Usuario: " + $P{USUARIO}]]></textFieldExpression>
+                <textFieldExpression><![CDATA["Usuario: " + $P{NOMBRE_USUARIO}
+    + ($P{FECHA_DESDE} == null ? "" : "   ·   Del " + $P{FECHA_DESDE}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+    + " al " + $P{FECHA_HASTA}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")))]]></textFieldExpression>
             </textField>
         </band>
     </title>
