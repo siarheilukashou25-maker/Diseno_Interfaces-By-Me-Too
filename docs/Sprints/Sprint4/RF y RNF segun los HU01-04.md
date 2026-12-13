@@ -4,7 +4,7 @@
 
 ## 1. Introduccion
 
-En este documento recogemos los requisitos funcionales y no funcionales del Sprint 4 de ByMeToo. Los hemos sacado de las 4 historias de usuario que tenemos en la carpeta docs/Sprints/Sprint4 del repositorio (HU01.md, HU02.md, HU03.md y HU04.md).
+En este documento recogemos los requisitos funcionales y no funcionales de ByMeToo. Los hemos sacado de las 4 historias de usuario que tenemos.
 
 En este sprint toca hacer los informes de la aplicacion con JasperReports. Cada informe se tiene que poder ver dentro de la app en una ventana y despues exportarlo a PDF.
 
@@ -16,8 +16,6 @@ En este sprint toca hacer los informes de la aplicacion con JasperReports. Cada 
 | HU-004 | Informe de un grupo con sus miembros, gastos y un grafico de queso | GroupView |
 
 En cada requisito ponemos de donde sale (el criterio de aceptacion CA o la regla de negocio RN de esa historia) para que luego sea mas facil hacer las pruebas.
-
-Ojo: en el archivo HU04.md el titulo pone HU-003, pero es la cuarta historia, asi que aqui la llamamos HU-004.
 
 ## 2. Requisitos funcionales
 
@@ -145,5 +143,4 @@ Los RNF-01, RNF-02, RNF-09 y RNF-10 valen para las 4 historias.
 ## 5. Documentacion consultada
 
 - Historias de usuario del Sprint 4: [HU01.md](https://github.com/siarheilukashou25-maker/Diseno_Interfaces-By-Me-Too/blob/main/docs/Sprints/Sprint4/HU01.md), [HU02.md](https://github.com/siarheilukashou25-maker/Diseno_Interfaces-By-Me-Too/blob/main/docs/Sprints/Sprint4/HU02.md), [HU03.md](https://github.com/siarheilukashou25-maker/Diseno_Interfaces-By-Me-Too/blob/main/docs/Sprints/Sprint4/HU03.md) y [HU04.md](https://github.com/siarheilukashou25-maker/Diseno_Interfaces-By-Me-Too/blob/main/docs/Sprints/Sprint4/HU04.md)
-- [pom.xml del proyecto ByMeToo](https://github.com/siarheilukashou25-maker/Diseno_Interfaces-By-Me-Too/blob/main/ByMeToo/pom.xml)
-- [Memoria del Sprint 3](https://github.com/siarheilukashou25-maker/Diseno_Interfaces-By-Me-Too/blob/main/docs/Sprints/Sprint3/Memoria_Sprint3.md)
+
