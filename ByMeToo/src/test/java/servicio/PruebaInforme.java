@@ -25,7 +25,7 @@ public class PruebaInforme {
 
         GestorInformes gestor = new GestorInformes();
         JasperPrint documento = gestor.generar("/reportes/prueba/informe_prueba.jrxml",
-                Map.of("TITULO", "Informe de prueba", "USUARIO", "Siarhei"),
+                Map.of("TITULO", "Informe de prueba", "NOMBRE_USUARIO", "Siarhei"),
                 filas);
 
         File pdf = new File("target/informe_prueba.pdf");
