@@ -40,7 +40,7 @@ public class ServicioInformes {
     /**
      * Plantilla definitiva del informe 1 (la diseña Elías en la tarea 3.2.3).
      */
-    public static final String PLANTILLA_GRUPOS_GASTOS = "/reportes/informe_grupos_gastos.jrxml";
+    public static final String PLANTILLA_GRUPOS_GASTOS = "/reportes/InformeGrupoGastos.jrxml";
 
     /**
      * Plantilla de prueba (tarea 2.2), útil mientras no exista la definitiva.

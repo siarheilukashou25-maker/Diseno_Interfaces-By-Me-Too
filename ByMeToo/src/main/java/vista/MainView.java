@@ -4,12 +4,16 @@
  */
 package vista;
 
+import servicio.ServicioInformes;
+import modelo.Modelo;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author pazog
  */
 public class MainView extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainView.class.getName());
 
     /**
@@ -17,6 +21,7 @@ public class MainView extends javax.swing.JFrame {
      */
     public MainView() {
         initComponents();
+
     }
 
     /**
@@ -244,6 +249,7 @@ public class MainView extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jButton12 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
+        genInforme = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -543,6 +549,9 @@ public class MainView extends javax.swing.JFrame {
         jButton4.setText("Hacer compra");
         jButton4.setMargin(new java.awt.Insets(2, 4, 3, 6));
 
+        genInforme.setText("Generar Informe");
+        genInforme.addActionListener(this::genInformeActionPerformed);
+
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
         jPanel7Layout.setHorizontalGroup(
@@ -557,6 +566,10 @@ public class MainView extends javax.swing.JFrame {
                         .addComponent(jButton4)
                         .addContainerGap())
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(genInforme)
+                .addGap(16, 16, 16))
         );
         jPanel7Layout.setVerticalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -569,7 +582,9 @@ public class MainView extends javax.swing.JFrame {
                 .addComponent(accionesCard3, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap(38, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(genInforme)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -609,6 +624,46 @@ public class MainView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_botonPerfil1EstadoCambiado
 
+    private void genInformeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_genInformeActionPerformed
+
+        try {
+
+            // Creamos el modelo con los datos de prueba.
+            Modelo modelo = new Modelo();
+
+            // Creamos el servicio de informes.
+            ServicioInformes servicio = new ServicioInformes(modelo);
+
+            // Usuario de prueba: Siarhei.
+            String idUsuario = "u1";
+            String nombreUsuario = "Siarhei";
+
+            // Creamos el diálogo del informe.
+            DialogoVisorInforme dialogo = new DialogoVisorInforme(
+                    this,
+                    servicio,
+                    idUsuario,
+                    nombreUsuario
+            );
+
+            // Mostramos el diálogo.
+            dialogo.setVisible(true);
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error al generar el informe: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            e.printStackTrace();
+        }
+
+        // TODO add your handling code here:
+    }//GEN-LAST:event_genInformeActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -638,6 +693,7 @@ public class MainView extends javax.swing.JFrame {
     private javax.swing.JPanel accionesCard3;
     private com.bymetoo.componentes.BotonInicio botonInicio1;
     private com.bymetoo.componentes.BotonPerfil botonPerfil1;
+    private javax.swing.JButton genInforme;
     private javax.swing.JButton jButton10;
     private javax.swing.JButton jButton11;
     private javax.swing.JButton jButton12;

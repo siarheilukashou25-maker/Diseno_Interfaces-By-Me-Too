@@ -158,6 +158,11 @@
                       <Component id="jPanel2" alignment="0" max="32767" attributes="0"/>
                   </Group>
               </Group>
+              <Group type="102" alignment="1" attributes="0">
+                  <EmptySpace max="32767" attributes="0"/>
+                  <Component id="genInforme" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+              </Group>
           </Group>
         </DimensionLayout>
         <DimensionLayout dim="1">
@@ -172,7 +177,9 @@
                   <Component id="accionesCard3" min="-2" pref="71" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="jPanel2" max="32767" attributes="0"/>
-                  <EmptySpace pref="38" max="32767" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="genInforme" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -688,6 +695,14 @@
               <Insets value="[2, 4, 3, 6]"/>
             </Property>
           </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="genInforme">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Generar Informe"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="genInformeActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
