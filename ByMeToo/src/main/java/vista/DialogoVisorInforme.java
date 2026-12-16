@@ -28,22 +28,25 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.swing.JRViewer;
 import servicio.ServicioInformes;
+import javax.swing.JComboBox;
+import modelo.dto.CriterioOrdenInforme;
 
 /**
- * Ventana modal de vista previa del informe "Grupos y gastos" (tarea 3.2.5, HU-001).
+ * Ventana modal de vista previa del informe "Grupos y gastos" (tarea 3.2.5,
+ * HU-001).
  * <p>
  * Partes de la ventana:
  * <ul>
- *   <li><b>Norte</b>: selectores "Desde" y "Hasta", botón "Exportar PDF" e
- *       indicador de carga.</li>
- *   <li><b>Centro</b>: el visor {@link JRViewer} con el informe.</li>
+ * <li><b>Norte</b>: selectores "Desde" y "Hasta", botón "Exportar PDF" e
+ * indicador de carga.</li>
+ * <li><b>Centro</b>: el visor {@link JRViewer} con el informe.</li>
  * </ul>
  * Reglas aplicadas:
  * <ul>
- *   <li><b>RN-02</b>: si "Desde" queda después de "Hasta", se corrige la otra
- *       fecha y se avisa en la barra de estado.</li>
- *   <li><b>RN-03</b>: los selectores solo permiten fechas entre el registro
- *       del usuario y hoy.</li>
+ * <li><b>RN-02</b>: si "Desde" queda después de "Hasta", se corrige la otra
+ * fecha y se avisa en la barra de estado.</li>
+ * <li><b>RN-03</b>: los selectores solo permiten fechas entre el registro del
+ * usuario y hoy.</li>
  * </ul>
  * El informe se genera con {@link SwingWorker} para no bloquear la interfaz.
  */
@@ -51,7 +54,10 @@ public class DialogoVisorInforme extends JDialog {
 
     private static final long serialVersionUID = 1L;
 
-    /** Espera tras el último cambio de fecha antes de regenerar (evita generar en cada clic). */
+    /**
+     * Espera tras el último cambio de fecha antes de regenerar (evita generar
+     * en cada clic).
+     */
     private static final int ESPERA_MS = 400;
 
     private final transient ServicioInformes servicio;
@@ -62,6 +68,12 @@ public class DialogoVisorInforme extends JDialog {
 
     private final JSpinner selectorDesde;
     private final JSpinner selectorHasta;
+    /**
+     * Orden de las filas; el primer valor, ALFABETICO, es el seleccionado por
+     * defecto (HU-002, RN-01).
+     */
+    private final JComboBox<CriterioOrdenInforme> selectorOrden
+            = new JComboBox<>(CriterioOrdenInforme.values());
     private final JButton botonExportar = new JButton("Exportar PDF");
     private final JProgressBar barraCarga = new JProgressBar();
     private final JLabel estado = new JLabel(" ");
@@ -73,12 +85,12 @@ public class DialogoVisorInforme extends JDialog {
     private boolean ajustandoFechas;
 
     /**
-     * Crea la ventana. Por defecto muestra todo el historial del usuario
-     * (desde su registro hasta hoy).
+     * Crea la ventana. Por defecto muestra todo el historial del usuario (desde
+     * su registro hasta hoy).
      *
-     * @param propietario   ventana desde la que se abre (puede ser {@code null})
-     * @param servicio      servicio que genera el informe
-     * @param idUsuario     identificador del usuario autenticado
+     * @param propietario ventana desde la que se abre (puede ser {@code null})
+     * @param servicio servicio que genera el informe
+     * @param idUsuario identificador del usuario autenticado
      * @param nombreUsuario nombre que se muestra en la cabecera del informe
      */
     public DialogoVisorInforme(Window propietario, ServicioInformes servicio,
@@ -110,13 +122,14 @@ public class DialogoVisorInforme extends JDialog {
     // ---------------------------------------------------------------------
     // Interfaz
     // ---------------------------------------------------------------------
-
     private void construirInterfaz() {
         JPanel filtros = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6));
         filtros.add(new JLabel("Desde:"));
         filtros.add(selectorDesde);
         filtros.add(new JLabel("Hasta:"));
         filtros.add(selectorHasta);
+        filtros.add(new JLabel("Orden:"));
+        filtros.add(selectorOrden);
         filtros.add(botonExportar);
 
         barraCarga.setIndeterminate(true);
@@ -136,7 +149,9 @@ public class DialogoVisorInforme extends JDialog {
         getContentPane().add(panelVisor, BorderLayout.CENTER);
     }
 
-    /** Selector de fecha limitado al rango permitido (RN-03). */
+    /**
+     * Selector de fecha limitado al rango permitido (RN-03).
+     */
     private JSpinner crearSelector(LocalDate inicial) {
         SpinnerDateModel modeloFechas = new SpinnerDateModel(
                 aDate(inicial), aDate(fechaMinima), aDate(fechaMaxima), Calendar.DAY_OF_MONTH);
@@ -148,7 +163,6 @@ public class DialogoVisorInforme extends JDialog {
     // ---------------------------------------------------------------------
     // Fechas
     // ---------------------------------------------------------------------
-
     /**
      * Se llama cada vez que cambia un selector. Corrige el rango si hace falta
      * (RN-02) y programa la regeneración del informe.
@@ -177,8 +191,9 @@ public class DialogoVisorInforme extends JDialog {
     // ---------------------------------------------------------------------
     // Generación en segundo plano
     // ---------------------------------------------------------------------
-
-    /** Genera el informe con SwingWorker para no bloquear la interfaz. */
+    /**
+     * Genera el informe con SwingWorker para no bloquear la interfaz.
+     */
     private void generar() {
         if (trabajoActual != null) {
             trabajoActual.cancel(true); // ya no interesa el resultado anterior
@@ -245,7 +260,6 @@ public class DialogoVisorInforme extends JDialog {
     // ---------------------------------------------------------------------
     // Exportación (RN-07: se exporta exactamente lo que se ve)
     // ---------------------------------------------------------------------
-
     private void exportarPdf() {
         if (documentoActual == null) {
             return;
@@ -273,7 +287,6 @@ public class DialogoVisorInforme extends JDialog {
     // ---------------------------------------------------------------------
     // Conversión LocalDate <-> Date (SpinnerDateModel trabaja con java.util.Date)
     // ---------------------------------------------------------------------
-
     private static Date aDate(LocalDate fecha) {
         return Date.from(fecha.atStartOfDay(ZoneId.systemDefault()).toInstant());
     }
