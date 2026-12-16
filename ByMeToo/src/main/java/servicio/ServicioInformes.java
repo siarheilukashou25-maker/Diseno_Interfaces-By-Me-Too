@@ -45,7 +45,7 @@ public class ServicioInformes {
     /**
      * Plantilla de prueba (tarea 2.2), útil mientras no exista la definitiva.
      */
-    public static final String PLANTILLA_PRUEBA = "/reportes/prueba/informe_prueba.jrxml";
+    public static final String PLANTILLA_PRUEBA = "/reportes/InformeGrupoGastos.jrxml";
 
     /**
      * Logotipo que se pasa a las plantillas como parámetro {@code LOGO}.
@@ -88,7 +88,7 @@ public class ServicioInformes {
 
     /**
      * Genera el informe "Grupos y gastos" con el orden por defecto,
-     * {@link CriterioOrdenInforme#ALFABETICO} (HU-002, RN-01).
+     * {@link CriterioOrdenInforme#FECHA_UNION_DESC} (HU-002).
      *
      * @see #generarInformeGruposGastos(String, String, LocalDate, LocalDate,
      * CriterioOrdenInforme)
@@ -96,7 +96,7 @@ public class ServicioInformes {
     public JasperPrint generarInformeGruposGastos(String idUsuario, String nombreUsuario,
             LocalDate desde, LocalDate hasta) {
         return generarInformeGruposGastos(idUsuario, nombreUsuario, desde, hasta,
-                CriterioOrdenInforme.ALFABETICO);
+                CriterioOrdenInforme.FECHA_UNION_DESC);
     }
 
     /**
@@ -163,8 +163,15 @@ public class ServicioInformes {
         Comparator<GrupoGastoReporteDTO> porGasto
                 = Comparator.comparing(GrupoGastoReporteDTO::getGastoPersonal);
 
+        Comparator<GrupoGastoReporteDTO> porFechaUnion
+                = Comparator.comparing(GrupoGastoReporteDTO::getFechaUnion);
+
         // RN-04: a igual gasto, orden alfabético ascendente
         Comparator<GrupoGastoReporteDTO> comparador = switch (criterio) {
+            case FECHA_UNION_DESC ->
+                porFechaUnion.reversed().thenComparing(porNombre);
+            case FECHA_UNION_ASC ->
+                porFechaUnion.thenComparing(porNombre);
             case ALFABETICO ->
                 porNombre;
             case GASTO_PERSONAL_DESC ->
