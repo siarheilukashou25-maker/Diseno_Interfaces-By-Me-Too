@@ -15,6 +15,13 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Locale;
 import modelo.dto.CriterioOrdenInforme;
+import modelo.dto.DatoGraficaDTO;
+import modelo.dto.ResumenPerfilReporteDTO;
+import java.math.BigDecimal;
+import java.time.ZoneId;
+import java.util.Date;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 /**
  * Servicio de informes de la aplicación (tarea 3.2.4).
@@ -57,6 +64,35 @@ public class ServicioInformes {
     public static final String P_FECHA_HASTA = "FECHA_HASTA";
     public static final String P_FECHA_GENERACION = "FECHA_GENERACION";
     public static final String P_LOGO = "LOGO";
+
+    // ---------------------------------------------------------------------
+    // Informe 3: resumen del perfil (HU-003)
+    // ---------------------------------------------------------------------
+
+    /**
+     * Plantilla del resumen de perfil (la diseña Elías en la tarea 3.3.3).
+     */
+    public static final String PLANTILLA_RESUMEN_PERFIL = "/reportes/ReporteUsuario.jrxml";
+
+    /**
+     * Avatar genérico que se usa si el usuario no tiene foto o no se encuentra
+     * (RN-02 de HU-003).
+     */
+    public static final String RUTA_AVATAR_POR_DEFECTO = "/vista/icons/user.png";
+
+    public static final String P_FOTO_USUARIO = "FOTO_USUARIO";
+    public static final String P_NOMBRE_COMPLETO = "NOMBRE_COMPLETO";
+    public static final String P_EMAIL_USUARIO = "EMAIL_USUARIO";
+    public static final String P_FECHA_REGISTRO = "FECHA_REGISTRO";
+    public static final String P_TOTAL_GRUPOS = "TOTAL_GRUPOS";
+    public static final String P_GASTO_TOTAL = "GASTO_TOTAL";
+    public static final String P_GRUPO_MAYOR_GASTO = "GRUPO_MAYOR_GASTO";
+    public static final String P_GASTO_MAYOR = "GASTO_MAYOR";
+    public static final String P_CATEGORIA_PRINCIPAL = "CATEGORIA_PRINCIPAL";
+    public static final String P_GASTO_CATEGORIA_PRINCIPAL = "GASTO_CATEGORIA_PRINCIPAL";
+    public static final String P_NOMBRE_GASTO_MAYOR_INDIVIDUAL = "NOMBRE_GASTO_MAYOR_INDIVIDUAL";
+    public static final String P_GASTO_MAYOR_INDIVIDUAL = "GASTO_MAYOR_INDIVIDUAL";
+    public static final String P_DATOS_GRAFICO = "DATOS_GRAFICO";
 
     private final Modelo modelo;
     private final GestorInformes gestor;
@@ -125,6 +161,105 @@ public class ServicioInformes {
         parametros.put(P_LOGO, abrirLogo());
 
         return gestor.generar(plantillaGruposGastos, parametros, filas);
+    }
+
+    /**
+     * Genera el informe "Resumen del perfil" (HU-003) con la plantilla
+     * {@link #PLANTILLA_RESUMEN_PERFIL}.
+     * <p>
+     * Pasos:
+     * <ol>
+     * <li>Pide al {@link Modelo} las métricas ({@code obtenerResumenPerfil}) y
+     * los 2 sectores del gráfico ({@code obtenerDatosGraficaPerfil}, RN-04).</li>
+     * <li>Carga la foto de perfil; si no hay, el avatar por defecto
+     * (RN-02).</li>
+     * <li>Convierte los datos a los tipos que espera la plantilla y rellena el
+     * informe.</li>
+     * </ol>
+     * Nunca se pide ni se pasa la contraseña (RN-01).
+     *
+     * @param idUsuario identificador del usuario autenticado
+     * @param nombreCompleto nombre y apellidos que aparecen en la cabecera
+     * @param nombreUsuario alias (se muestra como {@code @alias})
+     * @param email correo del usuario, o {@code null} (se muestra "-")
+     * @param rutaFotoPerfil recurso del classpath con la foto, o {@code null}
+     * @return el documento listo para mostrar en {@code JRViewer} o exportar
+     * @throws IllegalArgumentException si el usuario no existe
+     * @throws GestorInformes.InformeException si falla JasperReports
+     */
+    public JasperPrint generarInformeResumenPerfil(String idUsuario, String nombreCompleto,
+            String nombreUsuario, String email, String rutaFotoPerfil) {
+        ResumenPerfilReporteDTO resumen = modelo.obtenerResumenPerfil(idUsuario);
+        List<DatoGraficaDTO> sectores = modelo.obtenerDatosGraficaPerfil(idUsuario);
+
+        Map<String, Object> parametros = new HashMap<>();
+        parametros.put(P_LOGO, abrirLogo());
+        parametros.put(P_FOTO_USUARIO, abrirFotoPerfil(rutaFotoPerfil));
+        parametros.put(P_NOMBRE_COMPLETO, nombreCompleto);
+        parametros.put(P_NOMBRE_USUARIO, nombreUsuario);
+        parametros.put(P_EMAIL_USUARIO, email);
+        parametros.put(P_FECHA_REGISTRO, aDate(modelo.obtenerFechaRegistro(idUsuario)));
+
+        // Tipos exactos de los parámetros de ReporteUsuario.jrxml
+        parametros.put(P_TOTAL_GRUPOS, resumen.getNumeroTotalGrupos().shortValue());
+        parametros.put(P_GASTO_TOTAL, aFloat(resumen.getGastoTotalAcumulado()));
+        parametros.put(P_GRUPO_MAYOR_GASTO, resumen.getNombreGrupoMayorGasto());
+        parametros.put(P_GASTO_MAYOR, aFloat(resumen.getImporteGrupoMayorGasto()));
+        parametros.put(P_CATEGORIA_PRINCIPAL, resumen.getCategoriaMayorGasto());
+        parametros.put(P_GASTO_CATEGORIA_PRINCIPAL, aFloat(resumen.getImporteCategoriaMayorGasto()));
+        parametros.put(P_NOMBRE_GASTO_MAYOR_INDIVIDUAL, resumen.getConceptoGastoMayor());
+        parametros.put(P_GASTO_MAYOR_INDIVIDUAL, aFloat(resumen.getImporteGastoMayor()));
+        parametros.put(P_DATOS_GRAFICO, datosGrafico(sectores));
+
+        // Todo el informe está en la banda de detalle y se alimenta de
+        // parámetros: basta con una única fila vacía.
+        return gestor.generar(PLANTILLA_RESUMEN_PERFIL, parametros, new JREmptyDataSource(1));
+    }
+
+    /**
+     * Adapta los sectores del gráfico a los campos del subdataset de la
+     * plantilla ({@code categoria}: String, {@code importe}: Float).
+     * <p>
+     * {@code JRBeanCollectionDataSource} también lee mapas: cada clave del mapa
+     * actúa como un campo. Si la plantilla pasa a usar {@code etiqueta} y
+     * {@code valor}, se podrá pasar directamente la lista de
+     * {@link DatoGraficaDTO}.
+     */
+    static JRBeanCollectionDataSource datosGrafico(List<DatoGraficaDTO> sectores) {
+        List<Map<String, Object>> filas = new ArrayList<>();
+        for (DatoGraficaDTO sector : sectores) {
+            Map<String, Object> fila = new HashMap<>();
+            fila.put("categoria", sector.getEtiqueta());
+            fila.put("importe", (float) sector.getValor());
+            filas.add(fila);
+        }
+        return new JRBeanCollectionDataSource(filas);
+    }
+
+    /**
+     * Abre la foto de perfil o, si no hay o no se encuentra, el avatar por
+     * defecto (RN-02 de HU-003).
+     *
+     * @param rutaFotoPerfil recurso del classpath, o {@code null}
+     * @return flujo de la imagen; nunca {@code null} si existe el avatar
+     */
+    static InputStream abrirFotoPerfil(String rutaFotoPerfil) {
+        if (rutaFotoPerfil != null && !rutaFotoPerfil.isBlank()) {
+            InputStream foto = ServicioInformes.class.getResourceAsStream(rutaFotoPerfil);
+            if (foto != null) {
+                return foto;
+            }
+        }
+        return ServicioInformes.class.getResourceAsStream(RUTA_AVATAR_POR_DEFECTO);
+    }
+
+    private static Float aFloat(BigDecimal importe) {
+        return importe == null ? 0f : importe.floatValue();
+    }
+
+    private static Date aDate(LocalDate fecha) {
+        return fecha == null ? null
+                : Date.from(fecha.atStartOfDay(ZoneId.systemDefault()).toInstant());
     }
 
     /**
