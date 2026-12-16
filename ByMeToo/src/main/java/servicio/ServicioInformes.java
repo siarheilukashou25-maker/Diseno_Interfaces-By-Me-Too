@@ -45,7 +45,7 @@ public class ServicioInformes {
     /**
      * Plantilla de prueba (tarea 2.2), útil mientras no exista la definitiva.
      */
-    public static final String PLANTILLA_PRUEBA = "/reportes/prueba/informe_prueba.jrxml";
+    public static final String PLANTILLA_PRUEBA = "/reportes/InformeGrupoGastos.jrxml";
 
     /**
      * Logotipo que se pasa a las plantillas como parámetro {@code LOGO}.

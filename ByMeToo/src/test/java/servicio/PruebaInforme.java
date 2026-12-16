@@ -24,7 +24,7 @@ public class PruebaInforme {
                 usuario, modelo.obtenerFechaRegistro(usuario), LocalDate.now());
 
         GestorInformes gestor = new GestorInformes();
-        JasperPrint documento = gestor.generar("/reportes/prueba/informe_prueba.jrxml",
+        JasperPrint documento = gestor.generar("/reportes/InformeGrupoGastos.jrxml",
                 Map.of("TITULO", "Informe de prueba", "NOMBRE_USUARIO", "Siarhei"),
                 filas);
 
