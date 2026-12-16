@@ -69,8 +69,8 @@ public class DialogoVisorInforme extends JDialog {
     private final JSpinner selectorDesde;
     private final JSpinner selectorHasta;
     /**
-     * Orden de las filas; el primer valor, ALFABETICO, es el seleccionado por
-     * defecto (HU-002, RN-01).
+     * Orden de las filas; el primer valor, FECHA_UNION_DESC, es el seleccionado
+     * por defecto (HU-002).
      */
     private final JComboBox<CriterioOrdenInforme> selectorOrden
             = new JComboBox<>(CriterioOrdenInforme.values());
