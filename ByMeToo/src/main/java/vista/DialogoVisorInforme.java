@@ -115,8 +115,9 @@ public class DialogoVisorInforme extends JDialog {
         botonExportar.addActionListener(e -> exportarPdf());
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setSize(900, 700);
+        setSize(1200, 850);
         setLocationRelativeTo(propietario);
+        setResizable(true);
         generar();
     }
 
@@ -234,7 +235,9 @@ public class DialogoVisorInforme extends JDialog {
     private void mostrarDocumento(JasperPrint documento) {
         documentoActual = documento;
         panelVisor.removeAll();
-        panelVisor.add(new JRViewer(documento), BorderLayout.CENTER);
+        JRViewer visor = new JRViewer(documento);
+        visor.setZoomRatio(0.75f);
+        panelVisor.add(visor, BorderLayout.CENTER);
         panelVisor.revalidate();
         panelVisor.repaint();
         botonExportar.setEnabled(true);
