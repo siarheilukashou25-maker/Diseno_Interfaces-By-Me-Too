@@ -19,20 +19,22 @@ import modelo.entidades.Producto;
 import modelo.dto.GrupoGastoReporteDTO;
 import modelo.dto.ResumenPerfilReporteDTO;
 import modelo.dto.DatoGraficaDTO;
+import java.time.LocalDateTime;
+import modelo.dto.InformeGrupoReporteDTO;
+import modelo.dto.MiembroGrupoReporteDTO;
 
 /**
  * Estado y lógica de negocio de la aplicación.
  * <p>
- * Actualmente trabaja con datos literales de prueba para poder comprobar
- * los informes. Cuando exista persistencia, los datos se obtendrán
- * mediante los DAO o repositorios correspondientes.
+ * Actualmente trabaja con datos literales de prueba para poder comprobar los
+ * informes. Cuando exista persistencia, los datos se obtendrán mediante los DAO
+ * o repositorios correspondientes.
  */
 public class Modelo {
 
     // ---------------------------------------------------------------------
     // Datos literales de prueba
     // ---------------------------------------------------------------------
-
     private static final List<Usuario> USUARIOS = List.of(
             new Usuario("u1", "Siarhei", LocalDate.of(2026, 9, 1)),
             new Usuario("u2", "Pablo", LocalDate.of(2026, 9, 1)),
@@ -45,26 +47,21 @@ public class Modelo {
                     "u1", LocalDate.of(2026, 9, 5),
                     "u2", LocalDate.of(2026, 9, 5),
                     "u3", LocalDate.of(2026, 9, 6)), true),
-
             new Grupo("g2", "Viaje a Granada", Map.of(
                     "u1", LocalDate.of(2026, 10, 10),
                     "u4", LocalDate.of(2026, 10, 10)), true),
-
             new Grupo("g3", "Cena de clase", Map.of(
                     "u1", LocalDate.of(2026, 11, 20),
                     "u2", LocalDate.of(2026, 11, 20),
                     "u3", LocalDate.of(2026, 11, 21),
                     "u4", LocalDate.of(2026, 11, 22)), true),
-
             // u1 no pertenece a este grupo.
             new Grupo("g4", "Fútbol sala", Map.of(
                     "u2", LocalDate.of(2026, 9, 15),
                     "u3", LocalDate.of(2026, 9, 15)), true),
-
             new Grupo("g5", "Regalo de Navidad", Map.of(
                     "u1", LocalDate.of(2026, 12, 12),
                     "u4", LocalDate.of(2026, 12, 1)), true),
-
             // Grupo inactivo: sus gastos no cuentan para RN-03.
             new Grupo("g6", "Proyecto antiguo", Map.of(
                     "u1", LocalDate.of(2026, 10, 1)), false)
@@ -80,41 +77,32 @@ public class Modelo {
     );
 
     private static final List<Compra> COMPRAS = List.of(
-            new Compra("c1", "g1", "u1", "p1",
+            new Compra("c1", "g1", "u1", "p1", "Mercadona",
                     LocalDate.of(2026, 9, 10), new BigDecimal("45.30")),
-
-            new Compra("c2", "g1", "u2", "p2",
+            new Compra("c2", "g1", "u2", "p2", "Carrefour",
                     LocalDate.of(2026, 9, 18), new BigDecimal("32.15")),
-
-            new Compra("c3", "g1", "u3", "p1",
+            new Compra("c3", "g1", "u3", "p1", "Mercadona",
                     LocalDate.of(2026, 10, 2), new BigDecimal("27.80")),
-
-            new Compra("c4", "g1", "u1", "p3",
+            new Compra("c4", "g1", "u1", "p3", "Limpieza del piso",
                     LocalDate.of(2026, 10, 25), new BigDecimal("51.45")),
-
-            new Compra("c5", "g1", "u2", "p1",
+            new Compra("c5", "g1", "u2", "p1", "Barbacoa 10 de diciembre",
                     LocalDate.of(2026, 11, 30), new BigDecimal("19.99")),
-
-            new Compra("c6", "g2", "u4", "p4",
+            new Compra("c6", "g2", "u4", "p4", "Viaje",
                     LocalDate.of(2026, 10, 11), new BigDecimal("120.00")),
-
-            new Compra("c7", "g2", "u1", "p5",
+            new Compra("c7", "g2", "u1", "p5", "Decoración",
                     LocalDate.of(2026, 10, 12), new BigDecimal("64.50")),
-
-            new Compra("c8", "g4", "u2", "p1",
+            new Compra("c8", "g4", "u2", "p1", "Mercadona",
                     LocalDate.of(2026, 10, 1), new BigDecimal("40.00")),
-
-            new Compra("c9", "g5", "u4", "p6",
+            new Compra("c9", "g5", "u4", "p6", "Cena",
                     LocalDate.of(2026, 12, 2), new BigDecimal("35.00")),
-
-            // Compra de prueba en un grupo inactivo.
-            new Compra("c10", "g6", "u1", "p5",
+            new Compra("c10", "g6", "u1", "p5", "Proyecto antiguo",
                     LocalDate.of(2026, 10, 5), new BigDecimal("90.00"))
     );
-
     private final Clock reloj;
 
-    /** Crea el modelo utilizando la fecha actual del sistema. */
+    /**
+     * Crea el modelo utilizando la fecha actual del sistema.
+     */
     public Modelo() {
         this(Clock.systemDefaultZone());
     }
@@ -142,7 +130,6 @@ public class Modelo {
     // ---------------------------------------------------------------------
     // Informe Grupos y gastos (HU-001)
     // ---------------------------------------------------------------------
-
     /**
      * Obtiene los datos del informe Grupos y gastos.
      * <p>
@@ -210,12 +197,11 @@ public class Modelo {
     // ---------------------------------------------------------------------
     // Resumen del perfil (RN-03 y RN-05)
     // ---------------------------------------------------------------------
-
     /**
      * Calcula las métricas personales del usuario autenticado.
      * <p>
-     * Se tienen en cuenta exclusivamente las compras realizadas por el
-     * usuario en sus grupos activos.
+     * Se tienen en cuenta exclusivamente las compras realizadas por el usuario
+     * en sus grupos activos.
      * <p>
      * Los empates en grupos y categorías se resuelven alfabéticamente.
      *
@@ -304,12 +290,11 @@ public class Modelo {
     // ---------------------------------------------------------------------
     // Datos del gráfico circular (RN-04 y RN-05)
     // ---------------------------------------------------------------------
-
     /**
      * Obtiene los dos sectores del gráfico circular del perfil.
      * <p>
-     * El primer sector representa el gasto del grupo con mayor importe.
-     * El segundo representa el gasto del resto de grupos.
+     * El primer sector representa el gasto del grupo con mayor importe. El
+     * segundo representa el gasto del resto de grupos.
      * <p>
      * Si el gasto total es cero, devuelve una lista vacía para que la vista
      * muestre el aviso correspondiente.
@@ -345,16 +330,236 @@ public class Modelo {
         return datos;
     }
 
+    /**
+     * Obtiene los datos del informe de gastos de un grupo.
+     *
+     * Calcula el gasto total del grupo, el gasto personal del usuario, la
+     * compra con mayor gasto, la categoría con mayor gasto y el miembro que más
+     * ha pagado.
+     *
+     * @param idGrupo identificador del grupo seleccionado
+     * @param idUsuario identificador del usuario autenticado
+     * @return DTO con toda la información del informe
+     */
+    public InformeGrupoReporteDTO obtenerInformeGrupo(
+            String idGrupo, String idUsuario) {
+
+        Usuario usuario = buscarUsuario(idUsuario);
+        Grupo grupo = buscarGrupo(idGrupo);
+
+        if (!grupo.isActivo()) {
+            throw new IllegalArgumentException(
+                    "El grupo seleccionado no está activo");
+        }
+
+        if (!grupo.getMiembros().containsKey(idUsuario)) {
+            throw new IllegalArgumentException(
+                    "El usuario no pertenece a este grupo");
+        }
+
+        // Acumuladores económicos.
+        BigDecimal gastoTotal = BigDecimal.ZERO;
+        BigDecimal gastoPersonal = BigDecimal.ZERO;
+
+        Map<String, BigDecimal> gastosPorCompra = new HashMap<>();
+        Map<String, BigDecimal> gastosPorCategoria = new HashMap<>();
+        Map<String, BigDecimal> gastosPorMiembro = new HashMap<>();
+
+        // Inicializamos a cero el gasto de todos los miembros.
+        List<MiembroGrupoReporteDTO> miembros = new ArrayList<>();
+
+        for (Map.Entry<String, LocalDate> entrada
+                : grupo.getMiembros().entrySet()) {
+
+            String idMiembro = entrada.getKey();
+            Usuario miembro = buscarUsuario(idMiembro);
+
+            gastosPorMiembro.put(idMiembro, BigDecimal.ZERO);
+
+            miembros.add(new MiembroGrupoReporteDTO(
+                    miembro.getNombre(),
+                    entrada.getValue(),
+                    BigDecimal.ZERO
+            ));
+        }
+
+        // Recorremos las compras del grupo.
+        for (Compra compra : COMPRAS) {
+
+            if (!compra.getIdGrupo().equals(idGrupo)) {
+                continue;
+            }
+
+            BigDecimal importe = compra.getImporte();
+
+            // Gasto total del grupo.
+            gastoTotal = gastoTotal.add(importe);
+
+            // Gasto personal del usuario autenticado.
+            if (compra.getIdPagador().equals(idUsuario)) {
+                gastoPersonal = gastoPersonal.add(importe);
+            }
+
+            // Nombre de compra.
+            String nombreCompra = compra.getNombreCompra();
+
+            if (nombreCompra == null || nombreCompra.isBlank()) {
+                nombreCompra = "Sin nombre";
+            }
+
+            sumarImporte(gastosPorCompra, nombreCompra, importe);
+
+            // Categoría del producto.
+            Producto producto = buscarProducto(compra.getIdProducto());
+
+            sumarImporte(
+                    gastosPorCategoria,
+                    producto.getCategoria(),
+                    importe
+            );
+
+            // Gasto acumulado del miembro que ha pagado.
+            sumarImporte(
+                    gastosPorMiembro,
+                    compra.getIdPagador(),
+                    importe
+            );
+        }
+
+        // Actualizamos el gasto acumulado de cada miembro.
+        for (MiembroGrupoReporteDTO miembro : miembros) {
+
+            for (Map.Entry<String, LocalDate> entrada
+                    : grupo.getMiembros().entrySet()) {
+
+                Usuario usuarioMiembro = buscarUsuario(entrada.getKey());
+
+                if (usuarioMiembro.getNombre().equals(
+                        miembro.getNombreUsuario())) {
+
+                    miembro.setGastoAcumulado(
+                            aEuros(gastosPorMiembro.get(entrada.getKey()))
+                    );
+
+                    break;
+                }
+            }
+        }
+
+        // Obtenemos los máximos.
+        String compraMayor = obtenerClaveMayor(gastosPorCompra);
+        String categoriaMayor = obtenerClaveMayor(gastosPorCategoria);
+
+        String idMiembroMayor = null;
+        BigDecimal importeMiembroMayor = BigDecimal.ZERO;
+
+        for (Map.Entry<String, BigDecimal> entrada
+                : gastosPorMiembro.entrySet()) {
+
+            int comparacion = entrada.getValue().compareTo(
+                    importeMiembroMayor);
+
+            if (comparacion > 0) {
+                idMiembroMayor = entrada.getKey();
+                importeMiembroMayor = entrada.getValue();
+
+            } else if (comparacion == 0
+                    && importeMiembroMayor.compareTo(BigDecimal.ZERO) > 0) {
+
+                String nombreActual = buscarUsuario(idMiembroMayor).getNombre();
+                String nombreNuevo = buscarUsuario(entrada.getKey()).getNombre();
+
+                if (compararNombres(nombreNuevo, nombreActual) < 0) {
+                    idMiembroMayor = entrada.getKey();
+                }
+            }
+        }
+
+        String nombreMiembroMayor = "Sin datos";
+
+        if (idMiembroMayor != null) {
+            nombreMiembroMayor = buscarUsuario(idMiembroMayor).getNombre();
+        }
+
+        if (compraMayor == null) {
+            compraMayor = "Sin datos";
+        }
+
+        if (categoriaMayor == null) {
+            categoriaMayor = "Sin datos";
+        }
+
+        BigDecimal importeCompraMayor = obtenerImporteMayor(
+                gastosPorCompra, compraMayor);
+
+        BigDecimal importeCategoriaMayor = obtenerImporteMayor(
+                gastosPorCategoria, categoriaMayor);
+
+        // Datos del gráfico: gasto personal frente al resto.
+        List<DatoGraficaDTO> datosGrafica = new ArrayList<>();
+
+        BigDecimal restoGrupo = gastoTotal.subtract(gastoPersonal);
+
+        if (gastoTotal.compareTo(BigDecimal.ZERO) > 0) {
+
+            datosGrafica.add(new DatoGraficaDTO(
+                    "Mi gasto",
+                    gastoPersonal.doubleValue()
+            ));
+
+            datosGrafica.add(new DatoGraficaDTO(
+                    "Resto del grupo",
+                    restoGrupo.doubleValue()
+            ));
+        }
+
+        return new InformeGrupoReporteDTO(
+                grupo.getNombre(),
+                null,
+                null,
+                usuario.getNombre(),
+                LocalDateTime.now(reloj),
+                miembros,
+                aEuros(gastoTotal),
+                aEuros(gastoPersonal),
+                compraMayor,
+                aEuros(importeCompraMayor),
+                categoriaMayor,
+                aEuros(importeCategoriaMayor),
+                nombreMiembroMayor,
+                aEuros(importeMiembroMayor),
+                datosGrafica
+        );
+    }
+
     // ---------------------------------------------------------------------
     // Métodos auxiliares
     // ---------------------------------------------------------------------
-
     /**
      * Obtiene los grupos activos a los que pertenece el usuario.
      *
      * @param usuario usuario cuyos grupos se consultan
      * @return mapa de grupos activos, identificados por su ID
      */
+    /**
+     * Busca un grupo por su identificador.
+     *
+     * @param idGrupo identificador del grupo
+     * @return grupo encontrado
+     * @throws IllegalArgumentException si no existe
+     */
+    private static Grupo buscarGrupo(String idGrupo) {
+
+        for (Grupo grupo : GRUPOS) {
+            if (grupo.getId().equals(idGrupo)) {
+                return grupo;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Grupo no encontrado: " + idGrupo);
+    }
+
     private Map<String, Grupo> obtenerGruposActivos(Usuario usuario) {
 
         Map<String, Grupo> gruposActivos = new HashMap<>();
