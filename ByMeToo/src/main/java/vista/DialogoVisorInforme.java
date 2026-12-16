@@ -111,6 +111,7 @@ public class DialogoVisorInforme extends JDialog {
         construirInterfaz();
         selectorDesde.addChangeListener(e -> fechaCambiada(true));
         selectorHasta.addChangeListener(e -> fechaCambiada(false));
+        selectorOrden.addActionListener(e -> ordenCambiado());
         botonExportar.addActionListener(e -> exportarPdf());
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -200,13 +201,14 @@ public class DialogoVisorInforme extends JDialog {
         }
         LocalDate desde = leer(selectorDesde);
         LocalDate hasta = leer(selectorHasta);
+        CriterioOrdenInforme criterio = (CriterioOrdenInforme) selectorOrden.getSelectedItem();
         mostrarCargando(true);
 
         SwingWorker<JasperPrint, Void> trabajo = new SwingWorker<>() {
             @Override
             protected JasperPrint doInBackground() {
                 // Hilo de fondo: aquí no se toca ningún componente Swing.
-                return servicio.generarInformeGruposGastos(idUsuario, nombreUsuario, desde, hasta);
+                return servicio.generarInformeGruposGastos(idUsuario, nombreUsuario, desde, hasta, criterio);
             }
 
             @Override
@@ -293,5 +295,17 @@ public class DialogoVisorInforme extends JDialog {
 
     private static LocalDate leer(JSpinner selector) {
         return ((Date) selector.getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    }
+
+    // ---------------------------------------------------------------------
+    // Orden
+    // ---------------------------------------------------------------------
+    /**
+     * Regenera el informe con el nuevo orden, conservando el rango de fechas
+     * (HU-002).
+     */
+    private void ordenCambiado() {
+        temporizador.stop(); // si había un cambio de fecha pendiente, se aplica ahora
+        generar();
     }
 }
