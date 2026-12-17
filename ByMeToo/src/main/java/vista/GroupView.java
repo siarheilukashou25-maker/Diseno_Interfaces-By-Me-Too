@@ -4,7 +4,10 @@
  */
 package vista;
 
+import javax.swing.JOptionPane;
 import javax.swing.UIManager;
+import modelo.Modelo;
+import servicio.ServicioInformes;
 
 /**
  *
@@ -305,6 +308,7 @@ public class GroupView extends javax.swing.JFrame {
         jButton18 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
         jButton13 = new javax.swing.JButton();
+        genInforme = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -533,6 +537,9 @@ public class GroupView extends javax.swing.JFrame {
         jButton13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/vista/icons/login.png"))); // NOI18N
         jButton13.setText("Salir");
 
+        genInforme.setText("Generar Informe");
+        genInforme.addActionListener(this::genInformeActionPerformed);
+
         jLabel2.setBackground(new java.awt.Color(250, 250, 250));
         jLabel2.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(26, 32, 44));
@@ -595,6 +602,8 @@ public class GroupView extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(genInforme)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -638,7 +647,9 @@ public class GroupView extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton13))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(genInforme)
+                    .addComponent(jButton13)))
         );
 
         toolbarPanel19.setBackground(new java.awt.Color(250, 250, 250));
@@ -706,6 +717,44 @@ public class GroupView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_botonRepartos1EstadoCambiado
 
+    private void genInformeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_genInformeActionPerformed
+
+        try {
+
+            // Creamos el modelo con los datos de prueba.
+            Modelo modelo = new Modelo();
+
+            // Creamos el servicio de informes.
+            ServicioInformes servicio = new ServicioInformes(modelo);
+
+            // Grupo y usuario de prueba: Piso Triana y Siarhei.
+            String idGrupo = "g1";
+            String idUsuario = "u1";
+
+            // Creamos el diálogo del informe del grupo.
+            DialogoInformeGrupo dialogo = new DialogoInformeGrupo(
+                    this,
+                    servicio,
+                    idGrupo,
+                    idUsuario
+            );
+
+            // Mostramos el diálogo.
+            dialogo.setVisible(true);
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error al generar el informe: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_genInformeActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -736,6 +785,7 @@ public class GroupView extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton13;
+    private javax.swing.JButton genInforme;
     private javax.swing.JButton jButton14;
     private javax.swing.JButton jButton15;
     private javax.swing.JButton jButton16;
