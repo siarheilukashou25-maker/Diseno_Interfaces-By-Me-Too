@@ -10,11 +10,7 @@
 		<field name="categoria" class="java.lang.String"/>
 		<field name="importe" class="java.lang.Float"/>
 	</subDataset>
-	<parameter name="LOGO" class="java.io.InputStream"/>
 	<parameter name="FOTO_USUARIO" class="java.io.InputStream"/>
-	<parameter name="FONDO_PAGINA" class="java.awt.Image"/>
-	<parameter name="FONDO_KPI_DESTACADO" class="java.awt.Image"/>
-	<parameter name="FONDO_BANNER_SECCION" class="java.awt.Image"/>
 	<parameter name="NOMBRE_COMPLETO" class="java.lang.String"/>
 	<parameter name="NOMBRE_USUARIO" class="java.lang.String"/>
 	<parameter name="EMAIL_USUARIO" class="java.lang.String"/>
@@ -33,27 +29,17 @@
 	</queryString>
 	<background>
 		<band height="802" splitType="Stretch">
-			<rectangle radius="10">
-				<reportElement x="0" y="0" width="555" height="802" backcolor="#FAFAFA" uuid="a1000001-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_PAGINA} == null]]></printWhenExpression>
-				</reportElement>
-				<graphicElement>
-					<pen lineWidth="1.0" lineColor="#C8C8C8"/>
-				</graphicElement>
-			</rectangle>
 			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
-				<reportElement x="0" y="0" width="555" height="802" uuid="a1000002-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_PAGINA} != null]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA[$P{FONDO_PAGINA}]]></imageExpression>
+				<reportElement x="0" y="0" width="555" height="802" uuid="a1000002-1111-2222-3333-444455556666"/>
+				<imageExpression><![CDATA["reportes/fondo_pagina.png"]]></imageExpression>
 			</image>
 		</band>
 	</background>
 	<title>
 		<band height="176" splitType="Stretch">
-			<image isUsingCache="false" onErrorType="Blank">
-				<reportElement x="14" y="8" width="60" height="60" uuid="ff81f117-2fd4-4da0-9ccd-5f003da4dd96"/>
-				<imageExpression><![CDATA[$P{LOGO}]]></imageExpression>
+			<image scaleImage="RetainShape" isUsingCache="true" onErrorType="Blank">
+				<reportElement x="16" y="6" width="66" height="66" uuid="ff81f117-2fd4-4da0-9ccd-5f003da4dd96"/>
+				<imageExpression><![CDATA["reportes/logoApp.png"]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="180" y="12" width="361" height="24" forecolor="#1A202C" uuid="9890a167-ec27-4d88-934a-8ceaad0c5ca8"/>
@@ -123,19 +109,9 @@
 	</title>
 	<detail>
 		<band height="475" splitType="Stretch">
-			<rectangle radius="10">
-				<reportElement x="14" y="4" width="527" height="26" backcolor="#81DAAB" uuid="a1000004-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_BANNER_SECCION} == null]]></printWhenExpression>
-				</reportElement>
-				<graphicElement>
-					<pen lineWidth="1.0" lineColor="#C8C8C8"/>
-				</graphicElement>
-			</rectangle>
 			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
-				<reportElement x="14" y="4" width="527" height="26" uuid="a1000005-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_BANNER_SECCION} != null]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA[$P{FONDO_BANNER_SECCION}]]></imageExpression>
+				<reportElement x="14" y="4" width="527" height="26" uuid="a1000005-1111-2222-3333-444455556666"/>
+				<imageExpression><![CDATA["reportes/fondo_banner.png"]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="24" y="6" width="300" height="22" forecolor="#1A202C" uuid="104f85ca-49bf-49aa-bfef-0b1af512b022"/>
@@ -151,9 +127,7 @@
 				</graphicElement>
 			</rectangle>
 			<rectangle radius="10">
-				<reportElement x="285" y="38" width="256" height="56" backcolor="#FFFFFF" uuid="01eeb697-2c00-4469-a638-1ea62d04e641">
-					<printWhenExpression><![CDATA[$P{FONDO_KPI_DESTACADO} == null]]></printWhenExpression>
-				</reportElement>
+				<reportElement x="285" y="38" width="256" height="56" backcolor="#FFFFFF" uuid="01eeb697-2c00-4469-a638-1ea62d04e641"/>
 				<graphicElement>
 					<pen lineWidth="1.0" lineColor="#E2E8E5"/>
 				</graphicElement>
@@ -219,19 +193,9 @@
     ? $P{NOMBRE_GASTO_MAYOR_INDIVIDUAL} + " (" + new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($P{GASTO_MAYOR_INDIVIDUAL} != null ? $P{GASTO_MAYOR_INDIVIDUAL} : 0.0f) + " €)"
     : "Sin datos")]]></textFieldExpression>
 			</textField>
-			<rectangle radius="10">
-				<reportElement x="14" y="220" width="527" height="26" backcolor="#81DAAB" uuid="a1000007-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_BANNER_SECCION} == null]]></printWhenExpression>
-				</reportElement>
-				<graphicElement>
-					<pen lineWidth="1.0" lineColor="#C8C8C8"/>
-				</graphicElement>
-			</rectangle>
 			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
-				<reportElement x="14" y="220" width="527" height="26" uuid="a1000008-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_BANNER_SECCION} != null]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA[$P{FONDO_BANNER_SECCION}]]></imageExpression>
+				<reportElement x="14" y="220" width="527" height="26" uuid="a1000008-1111-2222-3333-444455556666"/>
+				<imageExpression><![CDATA["reportes/fondo_banner.png"]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="24" y="222" width="450" height="22" forecolor="#1A202C" uuid="c31decc0-ec66-413f-8144-4225c9099b70"/>

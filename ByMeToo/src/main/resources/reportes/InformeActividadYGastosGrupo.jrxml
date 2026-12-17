@@ -9,10 +9,6 @@
 		<field name="concepto" class="java.lang.String"/>
 		<field name="importe" class="java.math.BigDecimal"/>
 	</subDataset>
-	<parameter name="LOGO" class="java.io.InputStream"/>
-	<parameter name="FONDO_PAGINA" class="java.awt.Image"/>
-	<parameter name="FONDO_BANNER" class="java.awt.Image"/>
-	<parameter name="FONDO_KPI_DESTACADO" class="java.awt.Image"/>
 	<parameter name="NOMBRE_GRUPO" class="java.lang.String"/>
 	<parameter name="USUARIO_SOLICITANTE" class="java.lang.String"/>
 	<parameter name="GASTO_TOTAL_GRUPO" class="java.math.BigDecimal"/>
@@ -32,27 +28,17 @@
 	<field name="gastoAcumulado" class="java.math.BigDecimal"/>
 	<background>
 		<band height="802" splitType="Stretch">
-			<rectangle radius="10">
-				<reportElement x="0" y="0" width="555" height="802" backcolor="#FAFAFA" uuid="d3000010-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_PAGINA} == null]]></printWhenExpression>
-				</reportElement>
-				<graphicElement>
-					<pen lineWidth="1.0" lineColor="#C8C8C8"/>
-				</graphicElement>
-			</rectangle>
 			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
-				<reportElement x="0" y="0" width="555" height="802" uuid="d3000011-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_PAGINA} != null]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA[$P{FONDO_PAGINA}]]></imageExpression>
+				<reportElement x="0" y="0" width="555" height="802" uuid="d3000011-1111-2222-3333-444455556666"/>
+				<imageExpression><![CDATA["reportes/fondo_pagina.png"]]></imageExpression>
 			</image>
 		</band>
 	</background>
 	<title>
 		<band height="128" splitType="Stretch">
-			<image isUsingCache="false" onErrorType="Blank">
-				<reportElement x="14" y="8" width="60" height="60" uuid="d3000012-1111-2222-3333-444455556666"/>
-				<imageExpression><![CDATA[$P{LOGO}]]></imageExpression>
+			<image scaleImage="RetainShape" isUsingCache="true" onErrorType="Blank">
+				<reportElement x="16" y="6" width="66" height="66" uuid="d3000012-1111-2222-3333-444455556666"/>
+				<imageExpression><![CDATA["reportes/logoApp.png"]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="180" y="12" width="361" height="24" forecolor="#1A202C" uuid="d3000013-1111-2222-3333-444455556666"/>
@@ -98,19 +84,9 @@
 	</title>
 	<columnHeader>
 		<band height="32" splitType="Stretch">
-			<rectangle radius="10">
-				<reportElement x="14" y="2" width="527" height="26" backcolor="#81DAAB" uuid="d3000020-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_BANNER} == null]]></printWhenExpression>
-				</reportElement>
-				<graphicElement>
-					<pen lineWidth="1.0" lineColor="#C8C8C8"/>
-				</graphicElement>
-			</rectangle>
 			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
-				<reportElement x="14" y="2" width="527" height="26" uuid="d3000021-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_BANNER} != null]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA[$P{FONDO_BANNER}]]></imageExpression>
+				<reportElement x="14" y="2" width="527" height="26" uuid="d3000021-1111-2222-3333-444455556666"/>
+				<imageExpression><![CDATA["reportes/fondo_banner.png"]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="26" y="4" width="235" height="22" forecolor="#1A202C" uuid="d3000022-1111-2222-3333-444455556666"/>
@@ -193,19 +169,9 @@
 	</pageFooter>
 	<summary>
 		<band height="378" splitType="Stretch">
-			<rectangle radius="10">
-				<reportElement x="14" y="10" width="527" height="24" backcolor="#81DAAB" uuid="d3000029-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_BANNER} == null]]></printWhenExpression>
-				</reportElement>
-				<graphicElement>
-					<pen lineWidth="1.0" lineColor="#C8C8C8"/>
-				</graphicElement>
-			</rectangle>
 			<image scaleImage="FillFrame" isUsingCache="true" onErrorType="Blank">
-				<reportElement x="14" y="10" width="527" height="24" uuid="d3000030-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_BANNER} != null]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA[$P{FONDO_BANNER}]]></imageExpression>
+				<reportElement x="14" y="10" width="527" height="24" uuid="d3000030-1111-2222-3333-444455556666"/>
+				<imageExpression><![CDATA["reportes/fondo_banner.png"]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="26" y="12" width="350" height="20" forecolor="#1A202C" uuid="d3000031-1111-2222-3333-444455556666"/>
@@ -215,9 +181,7 @@
 				<text><![CDATA[INDICADORES CLAVE DEL RESUMEN ECONÓMICO]]></text>
 			</staticText>
 			<rectangle radius="10">
-				<reportElement x="14" y="40" width="256" height="50" backcolor="#FFFFFF" uuid="d3000032-1111-2222-3333-444455556666">
-					<printWhenExpression><![CDATA[$P{FONDO_KPI_DESTACADO} == null]]></printWhenExpression>
-				</reportElement>
+				<reportElement x="14" y="40" width="256" height="50" backcolor="#FFFFFF" uuid="d3000032-1111-2222-3333-444455556666"/>
 				<graphicElement>
 					<pen lineWidth="1.0" lineColor="#E2E8E5"/>
 				</graphicElement>
@@ -268,7 +232,7 @@
 					<font size="9.5"/>
 				</textElement>
 				<textFieldExpression><![CDATA["• Supermercado con mayor gasto: " + (($P{GASTO_TOTAL_GRUPO} != null && $P{GASTO_TOTAL_GRUPO}.compareTo(java.math.BigDecimal.ZERO) > 0 && $P{TOP_SUPERMERCADO} != null)
-    ? $P{TOP_SUPERMERCADO} + " (" + new java.text.DecimalFormat("#,##0.00").format($P{IMPORTE_TOP_SUPERMERCADO} != null ? $P{IMPORTE_TOP_SUPERMERCADO} : java.math.BigDecimal.ZERO) + " €)"
+    ? $P{TOP_SUPERMERCADO} + " (" + new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($P{IMPORTE_TOP_SUPERMERCADO} != null ? $P{IMPORTE_TOP_SUPERMERCADO} : java.math.BigDecimal.ZERO) + " €)"
     : "Sin datos")]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
@@ -277,7 +241,7 @@
 					<font size="9.5"/>
 				</textElement>
 				<textFieldExpression><![CDATA["• Categoría con mayor gasto: " + (($P{GASTO_TOTAL_GRUPO} != null && $P{GASTO_TOTAL_GRUPO}.compareTo(java.math.BigDecimal.ZERO) > 0 && $P{TOP_CATEGORIA} != null)
-    ? $P{TOP_CATEGORIA} + " (" + new java.text.DecimalFormat("#,##0.00").format($P{IMPORTE_TOP_CATEGORIA} != null ? $P{IMPORTE_TOP_CATEGORIA} : java.math.BigDecimal.ZERO) + " €)"
+    ? $P{TOP_CATEGORIA} + " (" + new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($P{IMPORTE_TOP_CATEGORIA} != null ? $P{IMPORTE_TOP_CATEGORIA} : java.math.BigDecimal.ZERO) + " €)"
     : "Sin datos")]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
@@ -286,7 +250,7 @@
 					<font size="9.5"/>
 				</textElement>
 				<textFieldExpression><![CDATA["• Miembro que más ha gastado: " + (($P{GASTO_TOTAL_GRUPO} != null && $P{GASTO_TOTAL_GRUPO}.compareTo(java.math.BigDecimal.ZERO) > 0 && $P{TOP_MIEMBRO} != null)
-    ? $P{TOP_MIEMBRO} + " (" + new java.text.DecimalFormat("#,##0.00").format($P{IMPORTE_TOP_MIEMBRO} != null ? $P{IMPORTE_TOP_MIEMBRO} : java.math.BigDecimal.ZERO) + " €)"
+    ? $P{TOP_MIEMBRO} + " (" + new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($P{IMPORTE_TOP_MIEMBRO} != null ? $P{IMPORTE_TOP_MIEMBRO} : java.math.BigDecimal.ZERO) + " €)"
     : "Sin datos")]]></textFieldExpression>
 			</textField>
 			<rectangle radius="10">
@@ -322,13 +286,13 @@
 					</dataset>
 					<keyExpression><![CDATA[$F{concepto}]]></keyExpression>
 					<valueExpression><![CDATA[$F{importe}]]></valueExpression>
-					<labelExpression><![CDATA[new java.text.DecimalFormat("#,##0.00").format($F{importe}) + " € (" +
-new java.text.DecimalFormat("0.0").format(($F{importe}.doubleValue() * 100.0) / $P{TOTAL_GRUPO_SUB}.doubleValue()) + "%)"]]></labelExpression>
+					<labelExpression><![CDATA[new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($F{importe}) + " € (" +
+new java.text.DecimalFormat("0.0", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format(($F{importe}.doubleValue() * 100.0) / $P{TOTAL_GRUPO_SUB}.doubleValue()) + "%)"]]></labelExpression>
 				</pieDataset>
 				<piePlot isCircular="true">
 					<plot>
 						<seriesColor seriesOrder="0" color="#81DAAB"/>
-						<seriesColor seriesOrder="1" color="#1A202C"/>
+						<seriesColor seriesOrder="1" color="#F6CEC1"/>
 					</plot>
 					<itemLabel/>
 				</piePlot>
