@@ -272,7 +272,7 @@ new java.text.DecimalFormat("0.0", new java.text.DecimalFormatSymbols(new java.u
 				<piePlot isCircular="true">
 					<plot>
 						<seriesColor seriesOrder="0" color="#81DAAB"/>
-						<seriesColor seriesOrder="1" color="#1A202C"/>
+						<seriesColor seriesOrder="1" color="#F6CEC1"/>
 					</plot>
 					<itemLabel/>
 				</piePlot>
