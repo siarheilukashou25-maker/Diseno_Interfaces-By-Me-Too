@@ -151,7 +151,7 @@
 				</graphicElement>
 			</rectangle>
 			<rectangle radius="10">
-				<reportElement x="285" y="38" width="256" height="56" backcolor="#FAFAFA" uuid="01eeb697-2c00-4469-a638-1ea62d04e641">
+				<reportElement x="285" y="38" width="256" height="56" backcolor="#FFFFFF" uuid="01eeb697-2c00-4469-a638-1ea62d04e641">
 					<printWhenExpression><![CDATA[$P{FONDO_KPI_DESTACADO} == null]]></printWhenExpression>
 				</reportElement>
 				<graphicElement>
@@ -197,8 +197,8 @@
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
-				<textFieldExpression><![CDATA["• Grupo con mayor gasto: " + (($P{GASTO_TOTAL} != null && $P{GASTO_TOTAL} > 0f && $P{GRUPO_MAYOR_GASTO} != null)
-    ? $P{GRUPO_MAYOR_GASTO} + " (" + new java.text.DecimalFormat("#,##0.00").format($P{GASTO_MAYOR} != null ? $P{GASTO_MAYOR} : 0.0f) + " €)"
+				<textFieldExpression><![CDATA["• Grupo con mayor gasto: " + (($P{GASTO_TOTAL} != null && $P{GASTO_TOTAL} >= 0.005f && $P{GRUPO_MAYOR_GASTO} != null)
+    ? $P{GRUPO_MAYOR_GASTO} + " (" + new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($P{GASTO_MAYOR} != null ? $P{GASTO_MAYOR} : 0.0f) + " €)"
     : "Sin datos")]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
@@ -206,8 +206,8 @@
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
-				<textFieldExpression><![CDATA["• Categoría principal: " + (($P{GASTO_TOTAL} != null && $P{GASTO_TOTAL} > 0f && $P{CATEGORIA_PRINCIPAL} != null)
-    ? $P{CATEGORIA_PRINCIPAL} + " (" + new java.text.DecimalFormat("#,##0.00").format($P{GASTO_CATEGORIA_PRINCIPAL} != null ? $P{GASTO_CATEGORIA_PRINCIPAL} : 0.0f) + " €)"
+				<textFieldExpression><![CDATA["• Categoría principal: " + (($P{GASTO_TOTAL} != null && $P{GASTO_TOTAL} >= 0.005f && $P{CATEGORIA_PRINCIPAL} != null)
+    ? $P{CATEGORIA_PRINCIPAL} + " (" + new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($P{GASTO_CATEGORIA_PRINCIPAL} != null ? $P{GASTO_CATEGORIA_PRINCIPAL} : 0.0f) + " €)"
     : "Sin datos")]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
@@ -215,8 +215,8 @@
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
-				<textFieldExpression><![CDATA["• Mayor gasto individual: " + (($P{GASTO_TOTAL} != null && $P{GASTO_TOTAL} > 0f && $P{NOMBRE_GASTO_MAYOR_INDIVIDUAL} != null)
-    ? $P{NOMBRE_GASTO_MAYOR_INDIVIDUAL} + " (" + new java.text.DecimalFormat("#,##0.00").format($P{GASTO_MAYOR_INDIVIDUAL} != null ? $P{GASTO_MAYOR_INDIVIDUAL} : 0.0f) + " €)"
+				<textFieldExpression><![CDATA["• Mayor gasto individual: " + (($P{GASTO_TOTAL} != null && $P{GASTO_TOTAL} >= 0.005f && $P{NOMBRE_GASTO_MAYOR_INDIVIDUAL} != null)
+    ? $P{NOMBRE_GASTO_MAYOR_INDIVIDUAL} + " (" + new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($P{GASTO_MAYOR_INDIVIDUAL} != null ? $P{GASTO_MAYOR_INDIVIDUAL} : 0.0f) + " €)"
     : "Sin datos")]]></textFieldExpression>
 			</textField>
 			<rectangle radius="10">
@@ -249,7 +249,7 @@
 			<pieChart>
 				<chart evaluationTime="Report">
 					<reportElement x="24" y="260" width="507" height="202" uuid="83ee185d-fed6-4315-bf8a-c8d502453acc">
-						<printWhenExpression><![CDATA[$P{GASTO_TOTAL} != null && $P{GASTO_TOTAL} > 0f]]></printWhenExpression>
+						<printWhenExpression><![CDATA[$P{GASTO_TOTAL} != null && $P{GASTO_TOTAL} >= 0.005f]]></printWhenExpression>
 					</reportElement>
 					<chartTitle/>
 					<chartSubtitle/>
@@ -266,8 +266,8 @@
 					</dataset>
 					<keyExpression><![CDATA[$F{categoria}]]></keyExpression>
 					<valueExpression><![CDATA[$F{importe}]]></valueExpression>
-					<labelExpression><![CDATA[new java.text.DecimalFormat("#,##0.00").format($F{importe}) + " € (" + 
-new java.text.DecimalFormat("0.0").format(($F{importe} * 100.0) / $P{TOTAL_SUB}) + "%)"]]></labelExpression>
+					<labelExpression><![CDATA[new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($F{importe}) + " € (" +
+new java.text.DecimalFormat("0.0", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format(($F{importe} * 100.0) / $P{TOTAL_SUB}) + "%)"]]></labelExpression>
 				</pieDataset>
 				<piePlot isCircular="true">
 					<plot>
@@ -279,12 +279,12 @@ new java.text.DecimalFormat("0.0").format(($F{importe} * 100.0) / $P{TOTAL_SUB})
 			</pieChart>
 			<staticText>
 				<reportElement x="24" y="345" width="507" height="30" forecolor="#4A5568" uuid="25c50346-3eec-4295-bc7e-3252b40a6cab">
-					<printWhenExpression><![CDATA[$P{GASTO_TOTAL} == null || $P{GASTO_TOTAL} <= 0f]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$P{GASTO_TOTAL} == null || $P{GASTO_TOTAL} < 0.005f]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="11" isItalic="true"/>
 				</textElement>
-				<text><![CDATA[No hay datos de gastos registrados todavía]]></text>
+				<text><![CDATA[Sin gastos suficientes para generar la gráfica]]></text>
 			</staticText>
 		</band>
 	</detail>
