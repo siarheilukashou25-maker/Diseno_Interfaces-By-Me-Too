@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
   </Properties>
@@ -37,7 +37,7 @@
           <Group type="102" alignment="0" attributes="0">
               <Component id="toolbarPanel21" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-              <Component id="jPanel7" pref="419" max="32767" attributes="0"/>
+              <Component id="jPanel7" pref="446" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -179,7 +179,7 @@
                   <Component id="jPanel2" max="32767" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="genInforme" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace max="32767" attributes="0"/>
+                  <EmptySpace pref="20" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -361,7 +361,7 @@
                       <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                       <Component id="jPanel4" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace pref="27" max="32767" attributes="0"/>
+                      <EmptySpace pref="38" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -703,6 +703,9 @@
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="genInformeActionPerformed"/>
           </Events>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_AddingCodePost" type="java.lang.String" value="jButton4 = new javax.swing.JButton();&#xa;&#xa;jButton4.setBackground(new java.awt.Color(250, 250, 250));&#xa;&#xa;jButton4.setFont(new java.awt.Font(&quot;Inter&quot;, 0, 13)); // NOI18N&#xa;&#xa;jButton4.setForeground(new java.awt.Color(26, 32, 44));&#xa;&#xa;jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource(&quot;/vista/icons/cart.png&quot;))); // NOI18N&#xa;&#xa;jButton4.setText(&quot;Hacer compra&quot;);&#xa;&#xa;jButton4.setMargin(new java.awt.Insets(2, 4, 3, 6));"/>
+          </AuxValues>
         </Component>
       </SubComponents>
     </Container>
