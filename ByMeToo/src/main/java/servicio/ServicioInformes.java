@@ -17,6 +17,8 @@ import java.util.Locale;
 import modelo.dto.CriterioOrdenInforme;
 import modelo.dto.DatoGraficaDTO;
 import modelo.dto.ResumenPerfilReporteDTO;
+import modelo.dto.InformeGrupoReporteDTO;
+import modelo.dto.MiembroGrupoReporteDTO;
 import java.math.BigDecimal;
 import java.time.ZoneId;
 import java.util.Date;
@@ -93,6 +95,26 @@ public class ServicioInformes {
     public static final String P_NOMBRE_GASTO_MAYOR_INDIVIDUAL = "NOMBRE_GASTO_MAYOR_INDIVIDUAL";
     public static final String P_GASTO_MAYOR_INDIVIDUAL = "GASTO_MAYOR_INDIVIDUAL";
     public static final String P_DATOS_GRAFICO = "DATOS_GRAFICO";
+
+    // ---------------------------------------------------------------------
+    // Informe 4: actividad y gastos de un grupo (HU-004)
+    // ---------------------------------------------------------------------
+
+    /**
+     * Plantilla del informe de grupo (la diseña Elías en la tarea 3.4.3).
+     */
+    public static final String PLANTILLA_GRUPO = "/reportes/InformeActividadYGastosGrupo.jrxml";
+
+    public static final String P_NOMBRE_GRUPO = "NOMBRE_GRUPO";
+    public static final String P_USUARIO_SOLICITANTE = "USUARIO_SOLICITANTE";
+    public static final String P_GASTO_TOTAL_GRUPO = "GASTO_TOTAL_GRUPO";
+    public static final String P_GASTO_PERSONAL_GRUPO = "GASTO_PERSONAL_GRUPO";
+    public static final String P_TOP_SUPERMERCADO = "TOP_SUPERMERCADO";
+    public static final String P_IMPORTE_TOP_SUPERMERCADO = "IMPORTE_TOP_SUPERMERCADO";
+    public static final String P_TOP_CATEGORIA = "TOP_CATEGORIA";
+    public static final String P_IMPORTE_TOP_CATEGORIA = "IMPORTE_TOP_CATEGORIA";
+    public static final String P_TOP_MIEMBRO = "TOP_MIEMBRO";
+    public static final String P_IMPORTE_TOP_MIEMBRO = "IMPORTE_TOP_MIEMBRO";
 
     private final Modelo modelo;
     private final GestorInformes gestor;
@@ -214,6 +236,97 @@ public class ServicioInformes {
         // Todo el informe está en la banda de detalle y se alimenta de
         // parámetros: basta con una única fila vacía.
         return gestor.generar(PLANTILLA_RESUMEN_PERFIL, parametros, new JREmptyDataSource(1));
+    }
+
+    /**
+     * Genera el informe "Actividad y gastos del grupo" (HU-004) con la
+     * plantilla {@link #PLANTILLA_GRUPO}.
+     * <p>
+     * Pasos:
+     * <ol>
+     * <li>Pide al {@link Modelo} los datos del grupo
+     * ({@code obtenerInformeGrupo}): indicadores, miembros y los 2 sectores del
+     * gráfico (RN-04: mi gasto / resto del grupo).</li>
+     * <li>Pasa los indicadores como parámetros de la cabecera y del
+     * resumen.</li>
+     * <li>Usa la lista de miembros como datos de la banda de detalle (una fila
+     * por miembro) y los sectores como datos del gráfico.</li>
+     * </ol>
+     * No se pasa ninguna contraseña (RN-01). Si el grupo no tiene gastos, la
+     * plantilla muestra "Sin datos" y el aviso en lugar del gráfico (RN-05).
+     *
+     * @param idGrupo grupo desde el que se genera el informe
+     * @param idUsuario usuario autenticado (para el gasto personal)
+     * @return el documento listo para mostrar en {@code JRViewer} o exportar
+     * @throws IllegalArgumentException si el grupo no existe, no está activo o
+     * el usuario no es miembro
+     * @throws GestorInformes.InformeException si falla JasperReports
+     */
+    public JasperPrint generarInformeGrupo(String idGrupo, String idUsuario) {
+        InformeGrupoReporteDTO informe = modelo.obtenerInformeGrupo(idGrupo, idUsuario);
+
+        Map<String, Object> parametros = new HashMap<>();
+        parametros.put(P_LOGO, abrirLogo());
+        parametros.put(P_NOMBRE_GRUPO, informe.getNombreGrupo());
+        parametros.put(P_USUARIO_SOLICITANTE, informe.getNombreUsuario());
+        parametros.put(P_GASTO_TOTAL_GRUPO, informe.getGastoTotalGrupo());
+        parametros.put(P_GASTO_PERSONAL_GRUPO, informe.getGastoPersonalGrupo());
+        parametros.put(P_TOP_SUPERMERCADO, informe.getSupermercadoMayorGasto());
+        parametros.put(P_IMPORTE_TOP_SUPERMERCADO, informe.getImporteSupermercadoMayorGasto());
+        parametros.put(P_TOP_CATEGORIA, informe.getCategoriaMayorGasto());
+        parametros.put(P_IMPORTE_TOP_CATEGORIA, informe.getImporteCategoriaMayorGasto());
+        parametros.put(P_TOP_MIEMBRO, informe.getMiembroMayorGasto());
+        parametros.put(P_IMPORTE_TOP_MIEMBRO, informe.getImporteMiembroMayorGasto());
+        parametros.put(P_DATOS_GRAFICO, datosGraficoGrupo(informe.getDatosGrafica()));
+
+        return gestor.generar(PLANTILLA_GRUPO, parametros, filasMiembros(informe.getMiembros()));
+    }
+
+    /**
+     * Filas de la tabla de miembros con los nombres de campo de la plantilla
+     * ({@code nombreAlias}, {@code fechaIncorporacion}, {@code gastoAcumulado}).
+     * <p>
+     * Ordenadas por fecha de incorporación y, a igual fecha, por nombre, para
+     * que la tabla salga siempre igual (el Modelo no garantiza el orden).
+     */
+    static List<Map<String, Object>> filasMiembros(List<MiembroGrupoReporteDTO> miembros) {
+        Collator espanol = Collator.getInstance(Locale.of("es", "ES"));
+        espanol.setStrength(Collator.SECONDARY);
+
+        List<MiembroGrupoReporteDTO> ordenados = new ArrayList<>(miembros);
+        ordenados.sort(Comparator
+                .comparing(MiembroGrupoReporteDTO::getFechaIncorporacion,
+                        Comparator.nullsLast(Comparator.naturalOrder()))
+                .thenComparing(MiembroGrupoReporteDTO::getNombreUsuario, espanol));
+
+        List<Map<String, Object>> filas = new ArrayList<>();
+        for (MiembroGrupoReporteDTO miembro : ordenados) {
+            Map<String, Object> fila = new HashMap<>();
+            fila.put("nombreAlias", miembro.getNombreUsuario());
+            fila.put("fechaIncorporacion", miembro.getFechaIncorporacion());
+            fila.put("gastoAcumulado", miembro.getGastoAcumulado());
+            filas.add(fila);
+        }
+        return filas;
+    }
+
+    /**
+     * Adapta los sectores del gráfico de grupo a los campos del subdataset
+     * ({@code concepto}: String, {@code importe}: BigDecimal con 2 decimales,
+     * RN-06).
+     */
+    static JRBeanCollectionDataSource datosGraficoGrupo(List<DatoGraficaDTO> sectores) {
+        List<Map<String, Object>> filas = new ArrayList<>();
+        if (sectores != null) {
+            for (DatoGraficaDTO sector : sectores) {
+                Map<String, Object> fila = new HashMap<>();
+                fila.put("concepto", sector.getEtiqueta());
+                fila.put("importe", BigDecimal.valueOf(sector.getValor())
+                        .setScale(2, java.math.RoundingMode.HALF_UP));
+                filas.add(fila);
+            }
+        }
+        return new JRBeanCollectionDataSource(filas);
     }
 
     /**

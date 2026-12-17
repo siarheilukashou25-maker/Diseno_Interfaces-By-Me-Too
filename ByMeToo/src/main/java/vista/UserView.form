@@ -229,6 +229,8 @@
                       </Group>
                       <Group type="102" alignment="1" attributes="0">
                           <EmptySpace max="32767" attributes="0"/>
+                          <Component id="genInforme" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="botonSalir1" min="-2" pref="134" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
                       </Group>
@@ -244,7 +246,10 @@
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="jPanel4" min="-2" max="-2" attributes="0"/>
                           <EmptySpace pref="126" max="32767" attributes="0"/>
-                          <Component id="botonSalir1" min="-2" pref="27" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="2" attributes="0">
+                              <Component id="genInforme" alignment="2" min="-2" max="-2" attributes="0"/>
+                              <Component id="botonSalir1" alignment="2" min="-2" pref="27" max="-2" attributes="0"/>
+                          </Group>
                           <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                   </Group>
@@ -582,6 +587,14 @@
                   </SubComponents>
                 </Container>
                 <Component class="com.bymetoo.componentes.BotonSalir" name="botonSalir1">
+                </Component>
+                <Component class="javax.swing.JButton" name="genInforme">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Generar Informe"/>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="genInformeActionPerformed"/>
+                  </Events>
                 </Component>
               </SubComponents>
             </Container>
