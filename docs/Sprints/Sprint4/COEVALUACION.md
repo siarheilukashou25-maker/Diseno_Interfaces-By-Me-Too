@@ -22,6 +22,6 @@
 
 | | Pablo | Roberto | Siarhei |
 |---|---:|---:|---:|
-| Nota | | | |
+| Nota | 10|10 |10 |
 
 ---
