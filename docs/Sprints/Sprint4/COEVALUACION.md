@@ -16,7 +16,7 @@
 
 | | Siarhei | Pablo | Elías |
 |---|---:|---:|---:|
-| Nota | | | |
+| Nota |10 |10 |10 |
 
 ### Yo: Elías
 
