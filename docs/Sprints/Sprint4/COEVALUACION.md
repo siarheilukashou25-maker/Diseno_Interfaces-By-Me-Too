@@ -4,7 +4,7 @@
 
 | | Pablo | Roberto | Elías |
 |---|---:|---:|---:|
-| Nota | | | |
+| Nota | 10 | 10 | 10 |
 
 ### Yo: Pablo
 
