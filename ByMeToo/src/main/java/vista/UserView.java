@@ -4,7 +4,10 @@
  */
 package vista;
 
+import javax.swing.JOptionPane;
 import javax.swing.UIManager;
+import modelo.Modelo;
+import servicio.ServicioInformes;
 
 /**
  *
@@ -214,6 +217,7 @@ public class UserView extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         botonSalir1 = new com.bymetoo.componentes.BotonSalir();
+        genInforme = new javax.swing.JButton();
 
         jMenu1.setText("Archivo");
         jMenuBar2.add(jMenu1);
@@ -441,6 +445,9 @@ public class UserView extends javax.swing.JFrame {
                 .addContainerGap(16, Short.MAX_VALUE))
         );
 
+        genInforme.setText("Generar Informe");
+        genInforme.addActionListener(this::genInformeActionPerformed);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -454,6 +461,8 @@ public class UserView extends javax.swing.JFrame {
                 .addContainerGap(466, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(genInforme)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(botonSalir1, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(23, 23, 23))
         );
@@ -467,7 +476,9 @@ public class UserView extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 126, Short.MAX_VALUE)
-                .addComponent(botonSalir1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(genInforme)
+                    .addComponent(botonSalir1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(29, 29, 29))
         );
 
@@ -526,6 +537,50 @@ public class UserView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_botonInicio1EstadoCambiado
 
+    private void genInformeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_genInformeActionPerformed
+
+        try {
+
+            // Creamos el modelo con los datos de prueba.
+            Modelo modelo = new Modelo();
+
+            // Creamos el servicio de informes.
+            ServicioInformes servicio = new ServicioInformes(modelo);
+
+            // Usuario de prueba: Siarhei.
+            String idUsuario = "u1";
+            String nombreCompleto = "Siarhei Lukashou";
+            String nombreUsuario = "siarhei";
+            String email = "siarheilukashou.25@campuscamara.es";
+
+            // Creamos el diálogo del informe de perfil.
+            // La foto va a null para que use el avatar por defecto.
+            DialogoInformePerfil dialogo = new DialogoInformePerfil(
+                    this,
+                    servicio,
+                    idUsuario,
+                    nombreCompleto,
+                    nombreUsuario,
+                    email,
+                    null
+            );
+
+            // Mostramos el diálogo.
+            dialogo.setVisible(true);
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error al generar el informe: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_genInformeActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -550,6 +605,7 @@ public class UserView extends javax.swing.JFrame {
     private com.bymetoo.componentes.BotonInicio botonInicio1;
     private com.bymetoo.componentes.BotonPerfil botonPerfil1;
     private com.bymetoo.componentes.BotonSalir botonSalir1;
+    private javax.swing.JButton genInforme;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
